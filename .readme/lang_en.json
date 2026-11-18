@@ -66,5 +66,27 @@
   "text_link_paddle_ocr": "PaddleOCR official project",
   "text_link_onnxruntime": "ONNX Runtime official project",
   "text_link_opencv": "OpenCV official website",
-  "text_link_paddle_lite_plugin": "Paddle OCR (PP-OCRv3 Paddle Lite) plugin"
+  "text_link_paddle_lite_plugin": "Paddle OCR (PP-OCRv3 Paddle Lite) plugin",
+  "instruction_p_what": "Paddle OCR (PP-OCRv3) recognizes the text on the screen or in images for AutoJs6 scripts, entirely offline on the device. It can return the text only, or also the confidence and position of each piece of text. This plugin comes in 12 language packages by the writing system it recognizes, and each language package is a separate plugin.",
+  "instruction_h3_start": "Getting started",
+  "instruction_start_steps": [
+    "Make sure this plugin is enabled in the AutoJs6 Plugin Center.",
+    "Call `ocr.paddle()` in a script to recognize the current screen, or `ocr.paddle(\"path/to/image\")` to recognize an image file; see the examples below."
+  ],
+  "instruction_h3_script": "Using it in scripts",
+  "instruction_p_script_screen": "Recognize the text on the current screen and return an array of strings (the first run requests the screen capture permission):",
+  "instruction_p_script_file": "Recognize the text in an image file:",
+  "instruction_p_script_detect": "Use `detect` when the confidence and position are also needed; each result contains the text, its confidence and its bounding rectangle:",
+  "instruction_script_notes": [
+    "The Simplified Chinese package (default) also recognizes English letters and digits. To recognize Traditional Chinese, Japanese, Korean, Arabic and other writing systems, install the matching language package.",
+    "When several Paddle OCR plugins (including several language packages) are installed, the default one can be adjusted under \"Variant priority\" on this plugin's settings screen, or a language package can be specified per call with `profile`, for example `ocr.paddle(\"./test.png\", { profile: \"ja\" })`.",
+    "`profile` values include `zh`, `en`, `zh-hant`, `ja`, `ko` and `arabic`; see the [project homepage]({{ repo_url }}) for the full list.",
+    "With `useCls: true` the text direction is checked first, so text rotated by 180 degrees can be read; recognition takes slightly longer."
+  ],
+  "instruction_h3_requirements": "Requirements",
+  "instruction_requirements": [
+    "Android 7.0 or later and AutoJs6 6.8.0 or later.",
+    "Recognizing the screen requires allowing AutoJs6 to capture the screen."
+  ],
+  "instruction_p_more": "See the [Optical Character Recognition (OCR)]({{ docs_ocr_url }}) chapter of the AutoJs6 documentation for more usage, such as recognition regions and filtering results."
 }

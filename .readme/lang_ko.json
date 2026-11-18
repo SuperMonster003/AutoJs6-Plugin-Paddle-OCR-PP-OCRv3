@@ -66,5 +66,27 @@
   "text_link_paddle_ocr": "PaddleOCR 공식 프로젝트",
   "text_link_onnxruntime": "ONNX Runtime 공식 프로젝트",
   "text_link_opencv": "OpenCV 공식 웹사이트",
-  "text_link_paddle_lite_plugin": "Paddle OCR (PP-OCRv3 Paddle Lite) 플러그인"
+  "text_link_paddle_lite_plugin": "Paddle OCR (PP-OCRv3 Paddle Lite) 플러그인",
+  "instruction_p_what": "Paddle OCR (PP-OCRv3) 플러그인은 AutoJs6 스크립트를 위해 화면이나 이미지 속 글자를 인식하며, 인식은 기기에서 완전히 오프라인으로 이루어집니다. 글자만 가져올 수도 있고, 각 텍스트의 신뢰도와 위치도 함께 가져올 수도 있습니다. 이 플러그인은 인식할 문자에 따라 12개의 언어 패키지로 나뉘며, 각 언어 패키지는 독립된 플러그인입니다.",
+  "instruction_h3_start": "시작하기",
+  "instruction_start_steps": [
+    "AutoJs6 플러그인 센터에서 이 플러그인이 사용 설정되어 있는지 확인합니다.",
+    "스크립트에서 `ocr.paddle()`을 호출하면 현재 화면을 인식하고, `ocr.paddle(\"이미지 경로\")`를 호출하면 이미지 파일을 인식합니다. 예시는 아래를 참고하세요."
+  ],
+  "instruction_h3_script": "스크립트에서 사용하기",
+  "instruction_p_script_screen": "현재 화면의 글자를 인식하여 문자열 배열을 반환합니다 (처음 실행할 때 화면 캡처 권한을 요청합니다):",
+  "instruction_p_script_file": "이미지 파일 속 글자를 인식합니다:",
+  "instruction_p_script_detect": "신뢰도와 위치도 필요하면 `detect`를 사용합니다. 각 결과에는 글자, 신뢰도, 사각형 범위가 들어 있습니다:",
+  "instruction_script_notes": [
+    "중국어 간체 패키지 (기본값)는 영문자와 숫자도 인식합니다. 중국어 번체, 일본어, 한국어, 아랍어 등의 글자를 인식하려면 해당 언어 패키지를 설치하세요.",
+    "Paddle OCR 플러그인이 여러 개 (여러 언어 패키지 포함) 설치되어 있으면 기본으로 쓸 플러그인을 이 플러그인 설정 화면의 \"변형 우선순위\"에서 조정할 수 있으며, 호출할 때 `profile`로 언어 패키지를 지정할 수도 있습니다. 예: `ocr.paddle(\"./test.png\", { profile: \"ja\" })`.",
+    "`profile` 값에는 `zh`, `en`, `zh-hant`, `ja`, `ko`, `arabic` 등이 있으며, 전체 목록은 [프로젝트 홈페이지]({{ repo_url }})를 참고하세요.",
+    "`useCls: true`를 지정하면 먼저 글자 방향을 판별하므로 180도 회전한 글자도 인식할 수 있으며, 인식 시간이 조금 늘어납니다."
+  ],
+  "instruction_h3_requirements": "요구 사항",
+  "instruction_requirements": [
+    "Android 7.0 이상, AutoJs6 6.8.0 이상.",
+    "화면을 인식하려면 AutoJs6의 화면 캡처를 허용해야 합니다."
+  ],
+  "instruction_p_more": "인식 영역 지정, 결과 필터링 등 더 많은 사용법은 AutoJs6 문서의 [Optical Character Recognition (OCR)]({{ docs_ocr_url }}) 장을 참고하세요."
 }

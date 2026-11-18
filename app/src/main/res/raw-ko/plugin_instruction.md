@@ -1,54 +1,43 @@
-Paddle OCR을 사용해 화면 캡처의 텍스트 내용을 인식합니다:
+Paddle OCR (PP-OCRv3) 플러그인은 AutoJs6 스크립트를 위해 화면이나 이미지 속 글자를 인식하며, 인식은 기기에서 완전히 오프라인으로 이루어집니다. 글자만 가져올 수도 있고, 각 텍스트의 신뢰도와 위치도 함께 가져올 수도 있습니다. 이 플러그인은 인식할 문자에 따라 12개의 언어 패키지로 나뉘며, 각 언어 패키지는 독립된 플러그인입니다.
+
+### 시작하기
+
+1. AutoJs6 플러그인 센터에서 이 플러그인이 사용 설정되어 있는지 확인합니다.
+2. 스크립트에서 `ocr.paddle()`을 호출하면 현재 화면을 인식하고, `ocr.paddle("이미지 경로")`를 호출하면 이미지 파일을 인식합니다. 예시는 아래를 참고하세요.
+
+### 스크립트에서 사용하기
+
+현재 화면의 글자를 인식하여 문자열 배열을 반환합니다 (처음 실행할 때 화면 캡처 권한을 요청합니다):
 
 ```js
-/* 전체 형식. */
-
-let capt = images.captureScreen();
-ocr.paddle.recognizeText(capt);
-
-/* 축약 형식. */
-
-ocr.paddle.recognizeText();
-
-/* 최소 형식. */
-
-ocr.paddle();
+let texts = ocr.paddle();
+console.log(texts);
 ```
 
-Paddle OCR을 사용해 로컬 이미지 파일의 텍스트 내용을 인식합니다 (`test.png` 예시):
+이미지 파일 속 글자를 인식합니다:
 
 ```js
-/* 전체 형식. */
-
-let img = images.read("test.png");
-ocr.paddle.recognizeText(img);
-
-/* 축약 형식. */
-
-ocr.paddle.recognizeText("test.png");
-
-/* 최소 형식. */
-
-ocr.paddle("test.png");
+let texts = ocr.paddle("./test.png");
+console.log(texts);
 ```
 
-언어 패키지와 인식 옵션을 지정합니다 (`profile` 과 `useCls` 는 AutoJs6 6.8.0 이상 필요):
+신뢰도와 위치도 필요하면 `detect`를 사용합니다. 각 결과에는 글자, 신뢰도, 사각형 범위가 들어 있습니다:
 
 ```js
-let img = images.read("test.png");
-
-/* 일본어 패키지를 사용합니다. */
-
-ocr.paddle(img, { profile: "ja" });
-
-/* 인식 전에 글자 방향을 판별하여 180 도 회전한 글자도 인식합니다 (기본값 꺼짐). */
-
-ocr.paddle(img, { useCls: true });
-
-/* useOpenCL 은 ONNX Runtime 버전에서 NNAPI 로 매핑되며, 쓸 수 없으면 CPU 로 돌아갑니다. */
-
-ocr.paddle(img, { useOpenCL: true });
+let results = ocr.paddle.detect("./test.png");
+results
+    .filter((o) => o.confidence >= 0.8)
+    .forEach((o) => console.log(o.text, o.bounds));
 ```
 
-더 많은 사용 방법은 AutoJs6 앱 문서의 [광학 문자 인식 (OCR)](https://docs.autojs6.com/#/ocr)
-섹션을 참고하세요.
+- 중국어 간체 패키지 (기본값)는 영문자와 숫자도 인식합니다. 중국어 번체, 일본어, 한국어, 아랍어 등의 글자를 인식하려면 해당 언어 패키지를 설치하세요.
+- Paddle OCR 플러그인이 여러 개 (여러 언어 패키지 포함) 설치되어 있으면 기본으로 쓸 플러그인을 이 플러그인 설정 화면의 "변형 우선순위"에서 조정할 수 있으며, 호출할 때 `profile`로 언어 패키지를 지정할 수도 있습니다. 예: `ocr.paddle("./test.png", { profile: "ja" })`.
+- `profile` 값에는 `zh`, `en`, `zh-hant`, `ja`, `ko`, `arabic` 등이 있으며, 전체 목록은 [프로젝트 홈페이지](https://github.com/SuperMonster003/AutoJs6-Plugin-Paddle-OCR-PP-OCRv3)를 참고하세요.
+- `useCls: true`를 지정하면 먼저 글자 방향을 판별하므로 180도 회전한 글자도 인식할 수 있으며, 인식 시간이 조금 늘어납니다.
+
+### 요구 사항
+
+- Android 7.0 이상, AutoJs6 6.8.0 이상.
+- 화면을 인식하려면 AutoJs6의 화면 캡처를 허용해야 합니다.
+
+인식 영역 지정, 결과 필터링 등 더 많은 사용법은 AutoJs6 문서의 [Optical Character Recognition (OCR)](https://docs.autojs6.com/#/ocr) 장을 참고하세요.
