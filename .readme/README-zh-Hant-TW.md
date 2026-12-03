@@ -239,7 +239,7 @@ app/src/main/res/raw-*/plugin_instruction.md
 
 ******
 
-- AutoJs6 OCR 文件: https://docs.autojs6.com/#/ocr
+- AutoJs6 OCR 文件: https://supermonster003.github.io/AutoJs6-Documentation/#/ocr
 - PaddleOCR 官方專案: https://github.com/PaddlePaddle/PaddleOCR
 - ONNX Runtime 官方專案: https://github.com/microsoft/onnxruntime
 - OpenCV 官方網站: https://opencv.org/

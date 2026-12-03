@@ -239,7 +239,7 @@ app/src/main/res/raw-*/plugin_instruction.md
 
 ******
 
-- Documentation OCR AutoJs6: https://docs.autojs6.com/#/ocr
+- Documentation OCR AutoJs6: https://supermonster003.github.io/AutoJs6-Documentation/#/ocr
 - Projet officiel PaddleOCR: https://github.com/PaddlePaddle/PaddleOCR
 - Projet officiel ONNX Runtime: https://github.com/microsoft/onnxruntime
 - Site officiel OpenCV: https://opencv.org/

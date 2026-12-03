@@ -239,7 +239,7 @@ app/src/main/res/raw-*/plugin_instruction.md
 
 ******
 
-- AutoJs6 OCR 문서: https://docs.autojs6.com/#/ocr
+- AutoJs6 OCR 문서: https://supermonster003.github.io/AutoJs6-Documentation/#/ocr
 - PaddleOCR 공식 프로젝트: https://github.com/PaddlePaddle/PaddleOCR
 - ONNX Runtime 공식 프로젝트: https://github.com/microsoft/onnxruntime
 - OpenCV 공식 웹사이트: https://opencv.org/
