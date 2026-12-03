@@ -1,5 +1,7 @@
 # Paddle OCR (PP-OCRv3) ONNX Runtime Roadmap
 
+> 本项目已于 2026-12 停止维护, P6.2 的候选与附录 G 中暂缓的事项没有实施, 附录 D 中没有拍板的 Q50 与 Q63 保持现状.
+
 更新日期: 2026-10-30
 
 本文是 `AutoJs6-Plugin-Paddle-OCR-PP-OCRv3` (显示名 `Paddle OCR (PP-OCRv3)`) 从 Paddle-Lite 切换到 ONNX Runtime 并补齐 4 ABI 的路线图. 立项来源: 维护者 2026-10-29 提问 "v3 能否像 v4 / v5 / v6 一样支持 4 个 ABI". 诊断结论: 旧 v3 只有 arm64-v8a 与 armeabi-v7a 的根因是 Paddle-Lite 官方只提供 Android armv7 / armv8 预编译库 (无 x86 / x86_64), `.nb` 模型也绑定 Paddle-Lite; 补齐 4 ABI 的唯一可行路线是像 v4 一样改用 ONNX Runtime (4 ABI 官方 AAR) 跑 PP-OCRv3 的 ONNX 模型.
@@ -229,7 +231,7 @@ docs/dev/opencv-ocr-runtime-decoupling-roadmap.md (D10 加注), .changelog (zh-H
 | P3 | 宿主 | 内嵌 ONNX Runtime 引擎, 打包两变体, 默认选择与 profile 匹配, 向导, changelog, 单测 | 已完成: P3.1 - P3.4 (宿主本地 9 笔, f38abc036 - bfc871fae), P3.5 (宿主本地 f3aa53bb0 / 5737cbdc1) |
 | P4 | 测试 | 设备矩阵, 新旧对比, 精度与速度基线, slim 判定, 打包 APK 两引擎 | 已完成 (`docs/benchmark.md`, 附录 F); slim 达标 (Q2 未提问), 新待决 Q14 (Lite 1.1.0 崩溃); OnePlus 与 Redmi 同日补测, 都是 15 / 15 |
 | P5 | 文档 / 发布 / 索引 | 四仓库文档, README / changelog, 2.0.0 与 1.1.0 发布, 索引 6 包登记 | 已完成: P5.1 (四仓库本地提交), P5.2 (Lite 1.1.0 已发布 d5e1e19), P5.3 (2.0.0 已发布, tag v2.0.0 = 39a340a, 索引 91c0bf5) |
-| P6 | 插件 | 2.1.0 其余 7 语种与其他候选 | 未开始 |
+| P6 | 插件 | 2.1.0 其余 7 语种与其他候选 | P6.1 已完成 (2.1.0 已发布, tag v2.1.0 = c76d672); P6.2 的候选没有实施 |
 
 依赖顺序:
 
