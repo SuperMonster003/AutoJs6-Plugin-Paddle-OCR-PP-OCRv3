@@ -160,6 +160,13 @@ ocr.paddle()
 
 ******
 
+# v2.1.1
+
+###### 2026/12/03
+
+* `Amelioration` Réécriture des instructions affichées dans le Centre des plugins en trois parties: prise en main, utilisation dans les scripts et prérequis
+* `Amelioration` Remplacement des liens vers autojs6.com par leurs adresses GitHub (ce domaine expire en mars 2027)
+
 # v2.1.0
 
 ###### 2026/10/31
@@ -183,15 +190,6 @@ ocr.paddle()
 * `Dependance` Ajout d'ONNX Runtime Android 1.21.1 et suppression de Paddle Lite
 * `Dependance` Les modèles PaddleOCR PP-OCRv3 passent au format ONNX, convertis à partir des modèles d'inférence officiels, avec de nouveaux modèles de reconnaissance anglais, chinois traditionnel, japonais et coréen et un modèle d'orientation du texte
 * `Dependance` OpenCV 4.8.0 est de nouveau fourni sous forme de bibliothèque partagée libopencv_java4.so, une par ABI, comme dans le plugin PP-OCRv4 (1.0.6 la liait statiquement à libNative.so). Les applications empaquetées prennent cette bibliothèque dans le plugin OpenCV, pas dans ce plugin: l'empaquetage avec ce plugin ajoute OpenCV automatiquement et échoue s'il n'est pas installé
-
-# v1.0.6
-
-###### 2026/10/10
-
-* `Note` Les applications empaquetées qui utilisent cette version nécessitent AutoJs6 6.8.0 ou une version ultérieure comme hôte ; les hôtes plus anciens ne peuvent l'empaqueter qu'avec OpenCV
-* `Correction` Les erreurs natives lors du chargement du modèle ou de l'inférence arrêtaient le processus du plugin ; elles sont désormais renvoyées à l'hôte comme erreurs
-* `Amelioration` libNative.so n'exporte plus les symboles OpenCV et l'APK n'inclut plus libopencv_java4.so ; il est plus léger et les applications empaquetées peuvent l'utiliser avec une autre version d'OpenCV
-* `Dependance` Suppression de l'AAR OpenCV pour Android 4.8.0 ; seul le SDK Android OpenCV 4.8.0 lié statiquement subsiste, vérifié par SHA-256 au téléchargement
 
 ##### Pour plus d'historique des versions, voir
 
